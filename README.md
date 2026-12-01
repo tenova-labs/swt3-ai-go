@@ -6,13 +6,34 @@ Witness your AI. Prove it followed the rules. Cryptographic accountability for e
 
 **SWT3™ AI Witness SDK for Go**: mint, verify, and sign SWT3 witness anchors with cross-language parity. Zero external dependencies -- standard library only.
 
-**294 procedures | 10 namespaces | 189 frameworks | 11 SDKs | Zero dependencies**
+**297 procedures | 10 namespaces | 193 frameworks | 11 SDKs | Zero dependencies**
 
 Go is the dominant language for backend infrastructure at scale. Kubernetes operators, API gateways, data pipelines, and inference orchestrators are overwhelmingly written in Go. This package gives infrastructure teams the same cryptographic witnessing primitives available in the Python, TypeScript, Rust, C#, Ruby, Swift, and Kotlin SDKs, with zero external dependencies and byte-identical output across all 10 implementations.
 
 EU AI Act GPAI transparency obligations enforced since **August 2, 2026**. High-risk enforcement follows **December 2, 2027**. EU Machinery Regulation 2023/1230 applies to AI-driven physical systems. This SDK gives you the cryptographic primitives for all three.
 
 > **Protocol Spec:** [swt3.ai/spec](https://swt3.ai/spec) | **Registry:** [swt3.ai/registry](https://swt3.ai/registry) | **Verify:** [swt3.ai/verify](https://swt3.ai/verify)
+
+---
+
+## v8.4.0 -- Confidential Compute, Docker AI Governance, Container Evidence
+
+Three additions in this release matter for Go infrastructure teams.
+
+**TEE attestation (AI-TEE.1).** Confidential containers are moving from preview to production. Azure AKS Confidential Containers, GKE Confidential GKE Nodes, and bare-metal SEV-SNP deployments all generate TEE attestation reports. AI-TEE.1 records TEE type (SEV-SNP, TDX, CCA, H100 CC, Nitro), attestation verification status, and enclave policy version. For Go services orchestrating workloads across mixed confidential and standard nodes, the same `MintFingerprint` call now carries hardware trust evidence alongside inference provenance.
+
+**Docker AI Governance parser.** The `swt3-infra-witness` binary (also Go, also zero dependencies) now natively parses Docker's JSONL audit logs -- sandbox policy decisions, MCP tool evaluations, session lifecycle events. Auto-detect in CLI, server, and tail modes. 3 new INF-namespace container procedures: INF-CONTAINER.1 (container lifecycle), INF-SBOM.1 (build-time SBOM attestation), INF-SIGN.1 (OCI signature chain verification).
+
+**Model routing + agent payments.** AI-ROUTE.2 records which model was selected when a Go API gateway routes between providers. AI-FIN.2 traces authorization chains when AI agents initiate payments. AI-DATA.5 documents synthetic data composition in training pipelines.
+
+| Procedure | What it records | Regulatory driver |
+|-----------|----------------|-------------------|
+| AI-TEE.1 | TEE attestation verification | EU AI Act Art. 15, NIST AI 600-1 |
+| AI-ROUTE.2 | Model routing decisions | EU AI Act Art. 14, NIST AI RMF GOVERN 1.1 |
+| AI-FIN.2 | Agent payment authorization | EU DFA Art. 26, PSD2, SR-11-7 |
+| AI-DATA.5 | Synthetic data provenance | EU AI Act Art. 10, CA SB 1119 |
+
+Also in this release: 193 frameworks in crosswalks, 2 new adapters (OpenRouter + xAI Grok), infra-witness GHCR first publish, version aligned across all 15 packages.
 
 ---
 
